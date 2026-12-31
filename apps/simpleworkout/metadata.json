@@ -1,0 +1,17 @@
+{
+  "id": "simpleworkout",
+  "name": "Simple Workout",
+  "shortName": "Workout",
+  "version": "0.01",
+  "author": "stevebillings",
+  "description": "Shows elapsed time, GPS distance, heart rate and maximum heart rate for a bike ride, in large bold text",
+  "icon": "app.png",
+  "screenshots": [{"url": "screenshot.png"}],
+  "tags": "cycling,bike,fitness,outdoors,gps,health",
+  "supports": ["BANGLEJS2"],
+  "readme": "README.md",
+  "storage": [
+    {"name": "simpleworkout.app.js", "url": "app.js"},
+    {"name": "simpleworkout.img", "url": "app-icon.js", "evaluate": true}
+  ]
+}
