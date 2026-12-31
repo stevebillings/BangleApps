@@ -9,7 +9,7 @@ Shows four things about a bike ride, in text as large and bold as fits:
 
 ## Using it
 
-* Wait for the bottom left box to change from a red `NO GPS` to a green `GPS`. You can start sooner, but distance is only counted once there is a GPS fix.
+* Wait for the bottom left box to change from a red `NO GPS` to a green `GPS`. The watch vibrates for a second the first time this happens after the app is opened, so there is no need to watch the screen. You can start sooner, but distance is only counted once there is a GPS fix.
 * Press the button to start. The bottom right box changes from `READY` to `RIDING`.
 * Press it again to end the ride. The box shows `ENDED` and the results stay on screen.
 * Press it again to start a new ride from zero.

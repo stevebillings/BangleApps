@@ -9,6 +9,7 @@ const FONT_HEIGHT = 42;
 
 const exs = ExStats.getStats(["time", "dist", "bpm", "maxbpm"]);
 let hasFix = false;
+let hadFix = false; // has there been a GPS fix since the app started?
 let results; // values frozen at the end of a ride (undefined unless a ride has just ended)
 
 const getValues = () => ({
@@ -65,7 +66,15 @@ const onButton = () => {
   draw();
 };
 
-Bangle.on("GPS", fix => { hasFix = !!fix.fix; });
+Bangle.on("GPS", fix => {
+  hasFix = !!fix.fix;
+  if (hasFix && !hadFix) {
+    // Only for the first fix, so losing and regaining it mid-ride doesn't buzz
+    hadFix = true;
+    Bangle.buzz(1000);
+    draw();
+  }
+});
 
 // Act when the button is released, so that holding it to exit doesn't also end the ride
 Bangle.setUI({ mode: "custom", btnRelease: onButton });
